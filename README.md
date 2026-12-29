@@ -90,7 +90,7 @@ Summary of findings (fill in from your run):
 - Number of significantly up-regulated genes: 3681
 - Number of significantly down-regulated genes: 3431
 - Number of Non-significant genes:  18657
-- Top enriched processes:                                  Description Count
+- Top enriched processes:                                  Description Count 
 GO:0000280                                            nuclear division   114
 GO:0007059                                      chromosome segregation   110
 GO:1905818                         regulation of chromosome separation    38
@@ -101,20 +101,9 @@ GO:0098813                              nuclear chromosome segregation    89
 GO:0140014                                    mitotic nuclear division    82
 GO:0033046         negative regulation of sister chromatid segregation    30
 GO:0033048 negative regulation of mitotic sister chromatid segregation    30
-               p.adjust
-GO:0000280 6.494663e-11
-GO:0007059 2.369850e-09
-GO:1905818 2.369850e-09
-GO:0000070 2.514240e-09
-GO:0048285 2.514240e-09
-GO:0000075 5.430395e-09
-GO:0098813 5.430395e-09
-GO:0140014 7.398412e-09
-GO:0033046 7.398412e-09
-GO:0033048 7.398412e-09
-> 
-> # Top 10 GO terms for down-regulated genes
-                                                                         Description
+
+>
+Down regulated genes                                                     Description 
 GO:0001525                                                              angiogenesis
 GO:0044057                                              regulation of system process
 GO:0008015                                                         blood circulation
@@ -125,23 +114,17 @@ GO:0003012                                                     muscle system pro
 GO:1903522                                           regulation of blood circulation
 GO:1901342                                     regulation of vasculature development
 GO:0045765                                                regulation of angiogenesis
-           Count     p.adjust
-GO:0001525   140 9.341056e-22
-GO:0044057   145 2.041780e-21
-GO:0008015   133 7.826477e-21
-GO:0007188    81 1.507858e-15
-GO:0007189    59 1.595081e-13
-GO:0010817   116 3.249949e-13
-GO:0003012   112 4.545455e-12
-GO:1903522    74 4.639988e-12
-GO:1901342    84 8.741085e-12
-GO:0045765    82 1.513359e-11
+
 - Known genes behaved as expected (e.g. MKI67 and TOP2A up in tumor; ADIPOQ and PLIN1 down): Yes
   gene_name log2FoldChange         padj expected observed matches
 1     TOP2A       3.922662 3.433923e-40       Up       Up    TRUE
 2     MKI67       3.640375 8.887537e-36       Up       Up    TRUE
 3     PLIN1      -5.534434 1.685289e-33     Down     Down    TRUE
 4    ADIPOQ      -5.309552 6.060846e-24     Down     Down    TRUE
+
+Top GO (up): nuclear division; chromosome segregation; regulation of chromosome separation 
+Top GO (down): angiogenesis; regulation of system process; blood circulation 
+Known genes as expected: TRUE 
 
 ## Methods summary
 
