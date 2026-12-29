@@ -93,12 +93,6 @@ Summary of findings (fill in from your run):
 - Top GO (up): nuclear division; chromosome segregation; regulation of chromosome separation
 - Top GO (down): angiogenesis; regulation of system process; blood circulation
 - Known genes behaved as expected (e.g. MKI67 and TOP2A up in tumor; ADIPOQ and PLIN1 down): Yes
-  
-  gene_name log2FoldChange         padj expected observed matches
-1     TOP2A       3.922662 3.433923e-40       Up       Up    TRUE
-2     MKI67       3.640375 8.887537e-36       Up       Up    TRUE
-3     PLIN1      -5.534434 1.685289e-33     Down     Down    TRUE
-4    ADIPOQ      -5.309552 6.060846e-24     Down     Down    TRUE
 
 ## Methods summary
 
