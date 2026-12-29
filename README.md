@@ -1,4 +1,3 @@
-TCGA-BRCA: Tumor vs Normal RNA-seq analysis (beginner bioinformatics project)
 # TCGA-BRCA: Tumor vs Normal Differential Expression Analysis
 
 A beginner-friendly bioinformatics project that identifies genes expressed differently between breast tumor and normal breast tissue using public RNA-seq data from The Cancer Genome Atlas (TCGA-BRCA). It covers the core steps of a standard RNA-seq workflow in R.
