@@ -21,16 +21,6 @@ A beginner-friendly bioinformatics project that identifies genes expressed diffe
    - ER-high vs ER-low tumors, using ESR1 expression as a proxy for ER status
    - Kaplan-Meier survival analysis of a selected gene (example: MKI67)
 
-## Repository structure
-
-```
-.
-├── brca_tumor_vs_normal_analysis.R   # main script (run top to bottom)
-├── README.md
-├── results/                          # plots and tables (created by the script)
-└── manual_gdc/                       # downloaded count files (not tracked)
-```
-
 ## Requirements
 
 - R >= 4.3 and Bioconductor >= 3.18
@@ -54,45 +44,6 @@ install.packages(c("ggplot2", "ggrepel", "dplyr", "pheatmap", "survival"))
 4. Find all outputs in the `results/` folder.
 
 To change the sample size, edit `N_PER_GROUP` at the top of the script.
-
-## Outputs
-
-| File | Description |
-|---|---|
-| `01_PCA.png` | PCA of tumor and normal samples |
-| `02_volcano.png` | Volcano plot of differential expression |
-| `03_MA_plot.png` | MA plot |
-| `04_heatmap_top50.png` | Heatmap of the top 50 differentially expressed genes |
-| `05_GO_up.png`, `06_GO_down.png` | GO enrichment for up- and down-regulated genes |
-| `07_KEGG_up.png` | KEGG pathway enrichment (if significant pathways exist) |
-| `08_KM_MKI67.png` | Kaplan-Meier plot for the chosen gene |
-| `DE_tumor_vs_normal.csv` | Full differential expression results |
-| `DE_ER_low_vs_high.csv` | ER-low vs ER-high tumor comparison |
-| `GO_*.csv` | Enriched GO terms |
-| `sessionInfo.txt` | R and package versions for reproducibility |
-
-## Results
-
-1. PCA Plot
-<img width="1490" height="1016" alt="PCAPlot" src="https://github.com/user-attachments/assets/266d2132-b0e6-4c9f-8941-1b9ffc403f75" />
-2. Volcano Plot
-<img width="1490" height="1016" alt="Volcanoplot" src="https://github.com/user-attachments/assets/313a8801-1d93-499f-87e2-1d35a0ebca40" />
-3. HeatMap
-<img width="2400" height="2700" alt="04_heatmap_top50" src="https://github.com/user-attachments/assets/ab47db09-60a6-4529-9956-125c4a1c7c81" />
-4. GO Cluster
-<img width="1902" height="1376" alt="GO Cluster" src="https://github.com/user-attachments/assets/d4c48928-c975-4fda-acfa-4226cadb7faa" />
-5. KEGG Plot
-<img width="1902" height="1376" alt="KEGGPlot" src="https://github.com/user-attachments/assets/1e649cae-4a94-4052-8131-62945f453ab1" />
-
-
-Summary of findings (fill in from your run):
-
-- Number of significantly up-regulated genes: 3681
-- Number of significantly down-regulated genes: 3431
-- Number of Non-significant genes:  18657
-- Top GO (up): nuclear division; chromosome segregation; regulation of chromosome separation
-- Top GO (down): angiogenesis; regulation of system process; blood circulation
-- Known genes behaved as expected (e.g. MKI67 and TOP2A up in tumor; ADIPOQ and PLIN1 down): Yes
 
 ## Methods summary
 
