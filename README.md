@@ -73,9 +73,14 @@ To change the sample size, edit `N_PER_GROUP` at the top of the script.
 
 ## Results
 
-<!-- Add your own plots after running the script, for example: -->
-<!-- ![Volcano plot](results/02_volcano.png) -->
-<!-- ![Heatmap](results/04_heatmap_top50.png) -->
+<!-- Add your own plots after running the script, for example: --> 
+<img width="1490" height="1016" alt="PCAPlot" src="https://github.com/user-attachments/assets/266d2132-b0e6-4c9f-8941-1b9ffc403f75" />
+
+<!-- ![Volcano plot](results/02_volcano.png) --> <img width="1490" height="1016" alt="Volcanoplot" src="https://github.com/user-attachments/assets/313a8801-1d93-499f-87e2-1d35a0ebca40" />
+<!-- ![Heatmap](results/04_heatmap_top50.png) --><img width="2400" height="2700" alt="04_heatmap_top50" src="https://github.com/user-attachments/assets/ab47db09-60a6-4529-9956-125c4a1c7c81" />
+<img width="1902" height="1376" alt="GO Cluster" src="https://github.com/user-attachments/assets/d4c48928-c975-4fda-acfa-4226cadb7faa" />
+<img width="1902" height="1376" alt="KEGGPlot" src="https://github.com/user-attachments/assets/1e649cae-4a94-4052-8131-62945f453ab1" />
+
 
 Summary of findings (fill in from your run):
 
