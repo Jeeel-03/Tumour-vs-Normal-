@@ -1,1 +1,127 @@
 TCGA-BRCA: Tumor vs Normal RNA-seq analysis (beginner bioinformatics project)
+# TCGA-BRCA: Tumor vs Normal Differential Expression Analysis
+
+A beginner-friendly bioinformatics project that identifies genes expressed differently between breast tumor and normal breast tissue using public RNA-seq data from The Cancer Genome Atlas (TCGA-BRCA). It covers the core steps of a standard RNA-seq workflow in R.
+
+## Project overview
+
+**Question:** Which genes are differentially expressed in breast tumor tissue compared with normal tissue, and what biological processes do they point to?
+
+**Data:** TCGA-BRCA, STAR gene counts, from the [GDC Data Portal](https://portal.gdc.cancer.gov/). A random subset of 40 primary tumor and 40 solid tissue normal samples is used to keep the analysis fast on a laptop. The sample size is adjustable in the script.
+
+## Workflow
+
+1. Select a reproducible random subset of samples (`set.seed(123)`)
+2. Download count files from the GDC API and build a count matrix
+3. Filter low-count genes
+4. Differential expression with **DESeq2** (Tumor vs Normal)
+5. Visualization: PCA, volcano plot, MA plot, heatmap of the top 50 genes
+6. Functional enrichment (GO biological process, KEGG) with **clusterProfiler**
+7. Sanity check against known breast cancer genes
+8. Bonus analyses:
+   - ER-high vs ER-low tumors, using ESR1 expression as a proxy for ER status
+   - Kaplan-Meier survival analysis of a selected gene (example: MKI67)
+
+## Repository structure
+
+```
+.
+├── brca_tumor_vs_normal_analysis.R   # main script (run top to bottom)
+├── README.md
+├── results/                          # plots and tables (created by the script)
+└── manual_gdc/                       # downloaded count files (not tracked)
+```
+
+## Requirements
+
+- R >= 4.3 and Bioconductor >= 3.18
+- Internet connection (GDC download, KEGG)
+- About 1 GB of free disk space for the downloaded files
+
+Install the packages once:
+
+```r
+if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager")
+BiocManager::install(c("TCGAbiolinks", "DESeq2", "SummarizedExperiment",
+                       "clusterProfiler", "org.Hs.eg.db", "enrichplot"))
+install.packages(c("ggplot2", "ggrepel", "dplyr", "pheatmap", "survival"))
+```
+
+## How to run
+
+1. Clone the repository and open the project folder in RStudio.
+2. Open `brca_tumor_vs_normal_analysis.R`.
+3. Run the script section by section (Ctrl/Cmd + Enter), or the whole script with `source("brca_tumor_vs_normal_analysis.R")`.
+4. Find all outputs in the `results/` folder.
+
+To change the sample size, edit `N_PER_GROUP` at the top of the script.
+
+## Outputs
+
+| File | Description |
+|---|---|
+| `01_PCA.png` | PCA of tumor and normal samples |
+| `02_volcano.png` | Volcano plot of differential expression |
+| `03_MA_plot.png` | MA plot |
+| `04_heatmap_top50.png` | Heatmap of the top 50 differentially expressed genes |
+| `05_GO_up.png`, `06_GO_down.png` | GO enrichment for up- and down-regulated genes |
+| `07_KEGG_up.png` | KEGG pathway enrichment (if significant pathways exist) |
+| `08_KM_MKI67.png` | Kaplan-Meier plot for the chosen gene |
+| `DE_tumor_vs_normal.csv` | Full differential expression results |
+| `DE_ER_low_vs_high.csv` | ER-low vs ER-high tumor comparison |
+| `GO_*.csv` | Enriched GO terms |
+| `sessionInfo.txt` | R and package versions for reproducibility |
+
+## Results
+
+<!-- Add your own plots after running the script, for example: -->
+<!-- ![Volcano plot](results/02_volcano.png) -->
+<!-- ![Heatmap](results/04_heatmap_top50.png) -->
+
+Summary of findings (fill in from your run):
+
+- Number of significantly up-regulated genes: _x_
+- Number of significantly down-regulated genes: _x_
+- Top enriched processes: _x_
+- Known genes behaved as expected (e.g. MKI67 and TOP2A up in tumor; ADIPOQ and PLIN1 down): _yes/no_
+
+## Methods summary
+
+- **Normalization and testing:** DESeq2 default pipeline (median-of-ratios size factors, negative binomial model, Benjamini-Hochberg FDR).
+- **Filtering:** genes with at least 10 counts in at least 10 samples.
+- **Significance thresholds:** adjusted p-value < 0.05 and |log2 fold change| > 1.
+- **Visualization transform:** variance-stabilizing transformation (`vst`) for PCA and heatmap.
+- **Enrichment:** `enrichGO` (biological process, gene symbols) and `enrichKEGG`, with all tested genes as the background universe.
+
+## Limitations
+
+- Only 80 samples are used, so the analysis has limited statistical power.
+- Samples are not matched by patient, and no batch or clinical covariates are included in the model.
+- ESR1 expression is only a rough proxy for ER status. The ER comparison is an exploratory exercise, and ESR1 appears at the top of that table by construction.
+- With about 40 tumors, very few patients have died during follow-up, so the survival analysis is for learning how Kaplan-Meier plots work, not for drawing conclusions.
+- TCGA tumors are heterogeneous, so DESeq2 may report a higher fraction of outlier genes than in simpler experiments.
+
+## Possible extensions
+
+- Use all ~1,100 tumors and ~110 normals
+- Compare true ER-positive vs ER-negative tumors using clinical data from cBioPortal
+- Compare PAM50 subtypes
+- Add batch correction or covariates (age, stage)
+- Run gene set enrichment analysis (GSEA) with ranked fold changes
+- Run a survival analysis on the full cohort with a Cox model
+
+## Troubleshooting
+
+- **`object '%>%' is not exported by 'namespace:rvest'` when loading TCGAbiolinks:** install an older rvest, `remotes::install_version("rvest", "1.0.4", upgrade = "never")`, then restart R.
+- **`GDCdownload` fails or files are truncated:** this script downloads files directly with retries. Re-run the download section to fetch any missing files.
+- **Plots not showing in RStudio:** open the saved PNGs in `results/`, or set RStudio Settings → General → Graphics → Backend to AGG.
+- **`unable to find an inherited method for function 'select'`:** a name clash between dplyr and Bioconductor. The script uses `dplyr::select` to avoid it.
+
+## Data and acknowledgments
+
+- Data: [TCGA-BRCA](https://portal.gdc.cancer.gov/projects/TCGA-BRCA) via the NCI Genomic Data Commons. TCGA data are publicly available. Please follow the GDC data use policies.
+- Tools: DESeq2, clusterProfiler, TCGAbiolinks, survival, ggplot2, pheatmap.
+
+## License
+
+Add a license of your choice (for example MIT) for the code in this repository.
